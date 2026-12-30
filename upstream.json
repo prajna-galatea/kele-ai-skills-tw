@@ -19,23 +19,11 @@
       "map": {
         "skills/engineering/improve-codebase-architecture": "skills/improve-codebase-architecture"
       },
-      "manual": {
-        "skills/productivity/grilling/SKILL.md": {
-          "ours": "skills/grill-with-docs/references/grilling.md",
-          "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb"
-        },
-        "skills/engineering/domain-modeling/SKILL.md": {
-          "ours": "skills/grill-with-docs/references/domain-modeling.md",
-          "sha256": "52fa37ac49e192742ebb8b58fae5cc32d06f6a634b02ea6ea546afbd704778a3"
-        },
-        "skills/engineering/domain-modeling/ADR-FORMAT.md": {
-          "ours": "skills/grill-with-docs/references/ADR-FORMAT.md",
-          "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4"
-        },
-        "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": {
-          "ours": "skills/grill-with-docs/references/GLOSSARY-FORMAT.md",
-          "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6"
-        }
+      "mapFiles": {
+        "skills/productivity/grilling/SKILL.md": "skills/grill-with-docs/references/grilling.md",
+        "skills/engineering/domain-modeling/SKILL.md": "skills/grill-with-docs/references/domain-modeling.md",
+        "skills/engineering/domain-modeling/ADR-FORMAT.md": "skills/grill-with-docs/references/ADR-FORMAT.md",
+        "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": "skills/grill-with-docs/references/GLOSSARY-FORMAT.md"
       }
     },
     {
