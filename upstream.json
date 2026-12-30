@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "repos": [
+    {
+      "name": "kuidream/kele-ai-skills",
+      "url": "https://github.com/kuidream/kele-ai-skills.git",
+      "seen": "7b1ee27e0e8a7d4365cf89fe5fd5e00eeec44d42",
+      "mode": "translate",
+      "map": {
+        "skills/kele": "skills/kele",
+        "skills/dune-init": "skills/dune-init"
+      }
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills.git",
+      "seen": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "mode": "verbatim",
+      "map": {
+        "skills/engineering/improve-codebase-architecture": "skills/improve-codebase-architecture"
+      },
+      "manual": {
+        "skills/productivity/grilling/SKILL.md": {
+          "ours": "skills/grill-with-docs/references/grilling.md",
+          "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb"
+        },
+        "skills/engineering/domain-modeling/SKILL.md": {
+          "ours": "skills/grill-with-docs/references/domain-modeling.md",
+          "sha256": "52fa37ac49e192742ebb8b58fae5cc32d06f6a634b02ea6ea546afbd704778a3"
+        },
+        "skills/engineering/domain-modeling/ADR-FORMAT.md": {
+          "ours": "skills/grill-with-docs/references/ADR-FORMAT.md",
+          "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4"
+        },
+        "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": {
+          "ours": "skills/grill-with-docs/references/GLOSSARY-FORMAT.md",
+          "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6"
+        }
+      }
+    },
+    {
+      "name": "cursor/plugins (pstack)",
+      "url": "https://github.com/cursor/plugins.git",
+      "seen": "af458a9b16b38f5777f6961c27cd628910380dfa",
+      "mode": "verbatim",
+      "sparse": [
+        "pstack/skills"
+      ],
+      "map": {
+        "pstack/skills/poteto-mode": "skills/poteto-mode",
+        "pstack/skills/architect": "skills/architect",
+        "pstack/skills/interrogate": "skills/interrogate",
+        "pstack/skills/create-verification-skill": "skills/create-verification-skill",
+        "pstack/skills/maintain-verification-skill": "skills/maintain-verification-skill",
+        "pstack/skills/tdd": "skills/tdd"
+      }
+    }
+  ]
+}

@@ -70,6 +70,22 @@ npx skills add prajna-galatea/kele-ai-skills-tw -g -y -a cursor claude-code anti
 2. **`grill-with-docs` 改寫成能自己跑完**：原版正文只有一行「去呼叫 `grilling` 和 `domain-modeling`」，而這兩支上游技能是自動觸發的、預設沒裝，所以原版裝下來是空殼。本倉庫把兩支的正文搬進 `skills/grill-with-docs/references/`（不給它們獨立技能入口，於是仍然只在你點名時才讀），並加上「最多 2 輪、合計 10 題」的上限，避免追問停不下來。
 3. **不再從 GitHub 拉上游技能**：8 支上游技能直接放在本倉庫的 `skills/` 裡，安裝一次到齊，不需要 `sync_upstream.py`。
 
+
+## 上游追蹤
+
+`upstream.json` 記著三個上游倉庫與上次同步到的 commit；`tools/sync_upstream.py` 追蹤它們：
+
+```bash
+python3 tools/sync_upstream.py --check   # 只看有沒有新版本
+python3 tools/sync_upstream.py           # 有更新就同步、跑測試、推回本倉庫
+```
+
+- `kuidream/kele-ai-skills`：`kele`、`dune-init` 的更新會自動轉成正體中文台灣用語再放進來（OpenCC `s2twp` ＋術語對照表＋本倉庫的兩處客製）。
+- `cursor/plugins` 的 `pstack`：六支技能原文照搬。
+- `mattpocock/skills`：`improve-codebase-architecture` 原文照搬；`grilling`、`domain-modeling`、`ADR-FORMAT.md`、`GLOSSARY-FORMAT.md`（`grill-with-docs/references/` 那份繁中翻譯）若有改動，會停下來等人工重譯，不會自動蓋掉。
+- 轉換後若出現漏翻的簡體用語（對照表沒收的字）或測試沒過，會自動還原、不推。
+- 排程：macOS launchd 每 6 小時跑一次（plist 在 `~/Library/LaunchAgents/ai.pauuul.kele-ai-tw-sync.plist`；工作副本在 `~/.local/share/kele-ai-skills-tw`）。magpie 的 `autoUpdateSkills` 會把這裡推上去的更新再抓進技能庫。
+
 ## 授權與出處
 
 本倉庫以 MIT 授權釋出（見 `LICENSE`）。含第三方內容的完整授權與出處見 `第三方授權.md`：
