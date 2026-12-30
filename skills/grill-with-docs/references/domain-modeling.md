@@ -1,12 +1,15 @@
-# 領域模型（domain-modeling）
+---
+name: domain-modeling
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+---
 
-> 譯自 Matt Pocock 的 `domain-modeling` 技能。
+# Domain Modeling
 
-在設計的過程中，主動把專案的領域模型整理清楚。這是**主動**的那一面：挑戰用詞、編造邊界情境，一有用語或決策成形就立刻寫進詞彙表和紀錄。（只是「讀 `GLOSSARY.md` 拿詞彙」不算這支技能，那是任何技能都能有的習慣；這支技能是在改變模型，不只是使用模型。）
+Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
-## 檔案結構
+## File structure
 
-大部分的儲存庫只有一個 [bounded context](https://martinfowler.com/bliki/BoundedContext.html)（DDD 的界線上下文）：
+Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
 
 ```
 /
@@ -18,58 +21,58 @@
 └── src/
 ```
 
-如果根目錄有 `GLOSSARY-MAP.md`，代表這個儲存庫有好幾個上下文，那份地圖會指出每個上下文住在哪裡：
+If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
 
 ```
 /
 ├── GLOSSARY-MAP.md
 ├── docs/
-│   └── adr/                          ← 跨系統的決策
+│   └── adr/                          ← system-wide decisions
 ├── src/
 │   ├── ordering/
 │   │   ├── GLOSSARY.md
-│   │   └── docs/adr/                 ← 這個上下文的決策
+│   │   └── docs/adr/                 ← context-specific decisions
 │   └── billing/
 │       ├── GLOSSARY.md
 │       └── docs/adr/
 ```
 
-**檔案等到真的要用才建**：有東西可寫才建立。還沒有 `GLOSSARY.md`，就在第一個詞談定的時候建；還沒有 `docs/adr/`，就在第一個 ADR 需要的時候建。
+Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
 
-## 對話進行中
+## During the session
 
-### 跟詞彙表對照
+### Challenge against the glossary
 
-使用者用到一個跟 `GLOSSARY.md` 裡既有講法衝突的詞，當場指出來：「你的詞彙表把 cancellation 定義成 X，但你現在說的好像是 Y，是哪一個？」
+When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 
-### 把糊掉的講法磨精確
+### Sharpen fuzzy language
 
-使用者用了模稜兩可、一詞多義的講法，提一個精確的正式用語：「你說的 account，是指 Customer 還是 User？那是兩個東西。」
+When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
 
-### 把通用名詞加上主人
+### Qualify generic nouns
 
-一個通用名詞（action、event、status、type）在同一個上下文裡會指到兩個東西時，用擁有它的概念來限定：叫 **Message Action**，不要只叫 **Action**。跨上下文的時候不必加，因為上下文本身就已經限定好了。
+When a generic noun (action, event, status, type) would mean two things in one context, **qualify** it with the concept that owns it: **Message Action**, not **Action**. Across contexts, leave it bare: the context already **qualifies** it.
 
-### 拿具體情境來試
+### Discuss concrete scenarios
 
-在談領域裡的關係時，編幾個具體情境去壓它，逼使用者把概念之間的界線講精確。
+When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
 
-### 跟程式碼對照
+### Cross-reference with code
 
-使用者說「某件事是怎麼運作的」時，去核對程式碼是否同意。發現矛盾就提出來：「你的程式碼取消的是整張 Order，但你剛才說可以部分取消，哪個才對？」
+When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-### 當場更新 GLOSSARY.md
+### Update GLOSSARY.md inline
 
-一個詞談定了，就當場更新 `GLOSSARY.md`，不要累積。格式照 [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md)。
+When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
-`GLOSSARY.md` 完全不放實作細節。它不是規格、不是草稿紙、也不是實作決策的倉庫，它就是一本詞彙表。
+`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 
-### ADR 要省著提
+### Offer ADRs sparingly
 
-只有下面三個條件同時成立，才提議寫一份 ADR：
+Only offer to create an ADR when all three are true:
 
-1. **事後很難反悔**：之後改變主意的代價不小。
-2. **沒寫下來會意外**：後人看到程式碼會想「當初為什麼要這樣做？」
-3. **是認真權衡過的**：確實有其他選擇，而且是為了具體的理由挑了現在這個。
+1. **Hard to reverse**: the cost of changing your mind later is meaningful
+2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
+3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-三個裡缺一個就跳過。格式照 [ADR-FORMAT.md](./ADR-FORMAT.md)。
+If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).

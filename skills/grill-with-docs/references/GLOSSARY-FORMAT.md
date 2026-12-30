@@ -1,61 +1,61 @@
-# GLOSSARY.md 格式
+# GLOSSARY.md Format
 
-## 結構
-
-```md
-# {上下文名稱}
-
-{一兩句：這個上下文是什麼、為什麼存在。}
-
-## 用語
-
-**Order**：
-{一兩句描述這個詞}
-_避免_：Purchase、transaction
-
-**Invoice**：
-向 **Customer** 請款的單據，在一個 **Order** 送達之後發出。
-_避免_：Bill、payment request
-
-**Customer**：
-下 **Order** 的個人或組織。
-_避免_：Client、buyer、account
-```
-
-## 規則
-
-- **要有主張。** 同一個概念有好幾個詞的時候，挑最好的一個，其他列在 `_避免_` 下面。
-- **定義要緊。** 最多一兩句。定義它「是什麼」，不是它「做什麼」。
-- **定義裡提到另一個詞就粗體。** 寫成 `**Order**`，再用前後的句子說明兩者的關係。
-- **只收這個上下文特有的詞。** 一般程式概念（逾時、錯誤類型、工具函式的慣用寫法）不收，即使專案用得很多。收一個詞之前先問：這是這個上下文獨有的概念，還是一般的程式概念？只有前者該收。
-- **自然成群就分小標題**。所有詞都屬於同一塊就平鋪直敘沒關係。
-
-## 單一上下文與多上下文的儲存庫
-
-**單一上下文（大部分的儲存庫）**：根目錄一份 `GLOSSARY.md`。
-
-**多上下文**：根目錄放一份 `GLOSSARY-MAP.md`，列出有哪些上下文、住在哪、彼此怎麼關聯：
+## Structure
 
 ```md
-# 詞彙表地圖
+# {Context Name}
 
-## 上下文
+{One or two sentence description of what this context is and why it exists.}
 
-- [Ordering](./src/ordering/GLOSSARY.md)：接收並追蹤客戶訂單
-- [Billing](./src/billing/GLOSSARY.md)：產生請款單並處理付款
-- [Fulfillment](./src/fulfillment/GLOSSARY.md)：管理倉庫撿貨與出貨
+## Language
 
-## 關係
+**Order**:
+{A one or two sentence description of the term}
+_Avoid_: Purchase, transaction
 
-- **Ordering → Fulfillment**：Ordering 發出 `OrderPlaced` 事件；Fulfillment 消費它開始撿貨
-- **Fulfillment → Billing**：Fulfillment 發出 `ShipmentDispatched` 事件；Billing 消費它產生請款單
-- **Ordering ↔ Billing**：共用 `CustomerId` 和 `Money` 兩個型別
+**Invoice**:
+A request for payment for an **Order**, sent to its **Customer** after delivery.
+_Avoid_: Bill, payment request
+
+**Customer**:
+A person or organization that places an **Order**.
+_Avoid_: Client, buyer, account
 ```
 
-這支技能自己判斷是哪一種：
+## Rules
 
-- 有 `GLOSSARY-MAP.md`：讀它找出有哪些上下文。
-- 根目錄只有 `GLOSSARY.md`：單一上下文。
-- 兩個都沒有：第一個詞談定時，才在根目錄建立 `GLOSSARY.md`。
+- **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
+- **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
+- **Bold other glossary terms inside a definition.** When a definition mentions another term, write it as `**Order**`, and let the sentence around it say how the two relate.
+- **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
+- **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
 
-有多個上下文時，判斷現在這個題目屬於哪一個；看不出來就問。
+## Single vs multi-context repos
+
+**Single context (most repos):** One `GLOSSARY.md` at the repo root.
+
+**Multiple contexts:** A `GLOSSARY-MAP.md` at the repo root lists the contexts, where they live, and how they relate to each other:
+
+```md
+# Glossary Map
+
+## Contexts
+
+- [Ordering](./src/ordering/GLOSSARY.md): receives and tracks customer orders
+- [Billing](./src/billing/GLOSSARY.md): generates invoices and processes payments
+- [Fulfillment](./src/fulfillment/GLOSSARY.md): manages warehouse picking and shipping
+
+## Relationships
+
+- **Ordering → Fulfillment**: Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking
+- **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
+- **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
+```
+
+The skill infers which structure applies:
+
+- If `GLOSSARY-MAP.md` exists, read it to find contexts
+- If only a root `GLOSSARY.md` exists, single context
+- If neither exists, create a root `GLOSSARY.md` lazily when the first term is resolved
+
+When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.

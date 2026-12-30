@@ -1,29 +1,30 @@
-# 追問（grilling）
+---
+name: grilling
+description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+---
 
-> 譯自 Matt Pocock 的 `grilling` 技能。本技能的輪數與題數上限寫在 `SKILL.md`，這一頁不重複。
+Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
-把對話當成一場不放鬆的追問，直到雙方對同一件事有共同的理解。把它畫成一棵**設計樹**：每一個決定底下，都掛著要等它談定才能談的決定。
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
-以**輪**來推進。所謂「現在問得出來的問題」，是指前置條件都已經談定的那些決定——你現在問，不用先猜還沒聽到的答案。一輪就把這些問題全部問完：逐題編號，每題附上你建議的答案。問完停下來，等使用者回答，再算下一輪。
-
-一輪的格式像這樣：
+Format a round like so:
 
 ```
-❓ **Q1** - **<問題標題>**: <問題內容，可以好幾段，也可以列選項>
+❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
-➡️ <你建議的答案>
+➡️ <your recommended answer>
 
 ---
 
-❓ **Q2** - **<問題標題>**: <問題內容>
+❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
 
-➡️ <你建議的答案>
+➡️ <your recommended answer>
 ```
 
-每一題都寫成「使用者回『可以』就等於接受你的建議答案」。
+Word each question so "yes" accepts your recommended answer.
 
-使用者每答完一輪，樹的形狀就會變：談定的決定把「現在問得出來的問題」往外推，解鎖那些原本得等它才有著落的問題。重算一次現在能問什麼，再問下一輪。某題的答案如果得等同一輪裡還開著的另一題，它屬於**後面的輪次**，不是這一輪。
+Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-**找事實是你的工作，不是使用者的。** 某個問題需要環境裡的事實（檔案、指令、工具輸出）時，派一個全新的子代理去找；能自己查的，不要拿去問使用者。**決策才是使用者的**：一題一題交給他，然後等。
+Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.
 
-使用者確認雙方有共同的理解之前，不要照著討論結果動手。上游版本把「所有問題都問完」當成結束條件；本技能改成 `SKILL.md` 的兩輪上限。
+The session is done when the frontier is empty: every branch of the design tree visited, every fact looked up, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.

@@ -1,50 +1,50 @@
-# ADR 格式
+# ADR Format
 
-ADR 放在 `docs/adr/`，用連續編號：`0001-slug.md`、`0002-slug.md`……。
+ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
-`docs/adr/` 等第一份 ADR 需要時再建立。
+Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
-## 範本
+## Template
 
 ```md
-# {這個決定的短標題}
+# {Short title of the decision}
 
-{一到三句：背景是什麼、決定了什麼、為什麼。}
+{1-3 sentences: what's the context, what did we decide, and why.}
 ```
 
-就這樣。一份 ADR 可以只有一段。價值在於記下「做了這個決定」和「為什麼」，不是把每個欄位填滿。
+That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections.
 
-## 選用的小節
+## Optional sections
 
-只有真的加分才寫，大部分的 ADR 都用不到。
+Only include these when they add genuine value. Most ADRs won't need them.
 
-- **考慮過的選項**：只有被否決的替代方案值得留下來時才寫。
-- **後續影響**：只有不容易看出來的下游影響需要點名時才寫。
+- **Considered Options**: only when the rejected alternatives are worth remembering
+- **Consequences**: only when non-obvious downstream effects need to be called out
 
-## 決定改變的時候
+## When a decision changes
 
-程式碼說明應用程式**做什麼**，它一直是那件事的真相來源；ADR 補上的是**為什麼**。當程式碼已經走到跟某份 ADR 不同的路，就為新的決定寫一份新 ADR，在它的「考慮過的選項」裡列出舊做法（「我們做過這個，後來拿掉了，因為……」），然後刪掉舊那份 ADR。Git 會留著。另外，達不到下面門檻的 ADR 也要刪掉。
+The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. When the code moves on from an ADR, write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps it. Also delete any ADR that fails the bar below.
 
-## 編號
+## Numbering
 
-掃一遍 `docs/adr/` 找最大的現有編號，加一。
+Scan `docs/adr/` for the highest existing number and increment by one.
 
-## 什麼時候該提議寫 ADR
+## When to offer an ADR
 
-下面三個條件都成立：
+All three of these must be true:
 
-1. **事後很難反悔**：之後改變主意的代價不小。
-2. **沒寫下來會意外**：後人看到程式碼會想「當初到底為什麼要這樣做？」
-3. **是認真權衡過的**：確實有其他選擇，而且是為了具體的理由挑了現在這個。
+1. **Hard to reverse**: the cost of changing your mind later is meaningful
+2. **Surprising without context**: a future reader will look at the code and wonder "why on earth did they do it this way?"
+3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-很好反悔的決定就跳過：反正你到時候會直接反悔。不意外的決定，沒人會想知道為什麼。沒有真正的替代方案，就沒什麼好記，除了「我們照最明顯的做法做了」。
+If a decision is easy to reverse, skip it: you'll just reverse it. If it's not surprising, nobody will wonder why. If there was no real alternative, there's nothing to record beyond "we did the obvious thing."
 
-### 哪些算數
+### What qualifies
 
-- **架構的形狀**：「我們用 monorepo。」「寫模型是 event-sourced，讀模型投影進 Postgres。」
-- **上下文之間的整合方式**：「Ordering 和 Billing 用領域事件溝通，不是同步 HTTP。」
-- **會造成鎖定的技術選擇**：資料庫、訊息匯流排、身分驗證服務、部署目標。不是每個函式庫都要，只有那種換掉要花一季的才寫。
-- **邊界與範圍的決定**：「Customer 的資料歸 Customer 這個上下文管，其他上下文只透過 ID 引用。」明確說「不做」跟說「要做」一樣有價值。
-- **刻意不走最直覺那條路**：「我們用手寫 SQL 不用 ORM，因為 X。」任何「合理的讀者會以為是反方向」的地方都算。這些會阻止下一個工程師把刻意設計的東西當成 bug「修掉」。
-- **程式碼裡看不出來的限制**：「因為法規要求，我們不能用 AWS。」「因為合作對象的 API 合約，回應時間必須在 200ms 以內。」
-- **否決的理由不直覺的替代方案**：你考慮過 GraphQL，為了不那麼明顯的理由選了 REST，就記下來；不然半年後又有人提議用 GraphQL。
+- **Architectural shape.** "We're using a monorepo." "The write model is event-sourced, the read model is projected into Postgres."
+- **Integration patterns between contexts.** "Ordering and Billing communicate via domain events, not synchronous HTTP."
+- **Technology choices that carry lock-in.** Database, message bus, auth provider, deployment target. Not every library: just the ones that would take a quarter to swap out.
+- **Boundary and scope decisions.** "Customer data is owned by the Customer context; other contexts reference it by ID only." The explicit no-s are as valuable as the yes-s.
+- **Deliberate deviations from the obvious path.** "We're using manual SQL instead of an ORM because X." Anything where a reasonable reader would assume the opposite. These stop the next engineer from "fixing" something that was deliberate.
+- **Constraints not visible in the code.** "We can't use AWS because of compliance requirements." "Response times must be under 200ms because of the partner API contract."
+- **Rejected alternatives when the rejection is non-obvious.** If you considered GraphQL and picked REST for subtle reasons, record it; otherwise someone will suggest GraphQL again in six months.
