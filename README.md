@@ -72,7 +72,9 @@ npx skills add prajna-galatea/kele-ai-skills-tw -g -y -a cursor claude-code anti
 
 ## 授權與出處
 
-- 原版：<https://github.com/kuidream/kele-ai-skills>（`package.json` 標 MIT）。
-- `grill-with-docs` 的參考內容譯自 Matt Pocock 的 `grilling`、`domain-modeling`（<https://github.com/mattpocock/skills>）。
-- 其餘六支上游技能原文取自 `cursor/plugins` 的 `pstack`（<https://github.com/cursor/plugins>）。
+本倉庫以 MIT 授權釋出（見 `LICENSE`）。含第三方內容的完整授權與出處見 `第三方授權.md`：
+
+- 原版：<https://github.com/kuidream/kele-ai-skills>（原倉庫無 LICENSE 檔，`package.json` 標 MIT）。
+- `grill-with-docs` 的參考內容譯自 Matt Pocock 的 `grilling`、`domain-modeling`（MIT，<https://github.com/mattpocock/skills>）。
+- 另外六支上游技能原文取自 `cursor/plugins` 的 `pstack`（MIT，© 2026 Lauren Tan，<https://github.com/cursor/plugins>）。
 - 基準版本與改動細節記在 `改動說明.md`。
