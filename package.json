@@ -1,0 +1,21 @@
+{
+  "name": "kele-ai-tw",
+  "version": "1.0.0",
+  "description": "kele 技能庫的正體中文台灣版（10 支技能）。/kele 只在輸入時執行。小改動直接改。Plan 模式只出改造計畫。",
+  "type": "module",
+  "license": "MIT",
+  "repository": "https://github.com/prajna-galatea/kele-ai-skills-tw",
+  "bin": {
+    "kele-ai-tw": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/installer.test.mjs && (python3 -m unittest discover -s test -p '*_test.py' || python -m unittest discover -s test -p '*_test.py')"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
