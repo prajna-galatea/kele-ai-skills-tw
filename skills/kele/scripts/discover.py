@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -174,14 +175,45 @@ PSTACK_PRIMARY = (
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="掃描當前目錄，輸出專案現狀 JSON。")
     parser.add_argument("path", nargs="?", default=".", help="要掃描的目錄，預設當前目錄")
+    parser.add_argument("--no-upstream-check", dest="upstream_check", action="store_false", help="略過上游更新檢查")
     args = parser.parse_args(argv)
     root = Path(args.path).expanduser()
     if not root.is_dir():
         print(f"目錄不存在：{root}", file=sys.stderr)
         return 2
     payload = scan(root.resolve())
+    if args.upstream_check:
+        payload["upstream_updates"] = upstream_updates()
     _write_json(payload)
     return 0
+
+
+def upstream_updates() -> list:
+    config = Path(__file__).resolve().parent / "upstream.json"
+    try:
+        data = json.loads(config.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    found = []
+    for repo in data.get("repos", []):
+        try:
+            res = subprocess.run(
+                ["git", "ls-remote", repo["url"], "HEAD"],
+                capture_output=True,
+                text=True,
+                timeout=8,
+            )
+        except (OSError, subprocess.SubprocessError):
+            continue
+        parts = res.stdout.split()
+        head = parts[0] if parts else ""
+        if head and head != repo.get("seen"):
+            found.append({
+                "name": repo["name"],
+                "seen": str(repo.get("seen", ""))[:7],
+                "head": head[:7],
+            })
+    return found
 
 
 def scan(root: Path, home: Path | None = None, env: dict | None = None) -> dict:

@@ -73,18 +73,16 @@ npx skills add prajna-galatea/kele-ai-skills-tw -g -y -a cursor claude-code anti
 
 ## 上游追蹤
 
-`upstream.json` 記著三個上游倉庫與上次同步到的 commit；`tools/sync_upstream.py` 追蹤它們：
+`skills/kele/scripts/upstream.json` 記著三個上游倉庫與上次同步到的 commit。追蹤不靠排程，是在 `/kele` 健檢時順手檢查：`skills/kele/scripts/discover.py` 會用 `git ls-remote` 比對三個上游的 HEAD，結果放在 JSON 的 `upstream_updates`（沒有更新時是空的）。
 
-```bash
-python3 tools/sync_upstream.py --check   # 只看有沒有新版本
-python3 tools/sync_upstream.py           # 有更新就同步、跑測試、推回本倉庫
-```
+`upstream_updates` 不是空的時候，`/kele` 會先告訴你哪個上游有新版本，再執行 `skills/kele/scripts/sync_upstream.py`：
 
-- `kuidream/kele-ai-skills`：`kele`、`dune-init` 的更新會自動轉成正體中文台灣用語再放進來（OpenCC `s2twp` ＋術語對照表＋本倉庫的兩處客製）。
+- 抓本倉庫到 `~/.cache/kele-ai-tw/repo`，跑 `tools/sync_upstream.py`：同步上游、跑測試、全過才 commit 並推回本倉庫（`~/.cache/kele-ai-tw/repo` 的 `tools/sync_upstream.py` 也可以單獨手動跑，`--check` 只看不比對後續動作）。
+- 推完之後呼叫 magpie 的 CLI（`magpie library skill update`），把更新寫進 `~/.config/magpie/library/skills/`；不另外複製到 `~/.cursor/skills` 等目錄（那些由 magpie 管）。
+- `kuidream/kele-ai-skills`：`kele`、`dune-init` 的更新會自動轉成正體中文台灣用語（OpenCC `s2twp`＋術語對照表＋本倉庫兩處客製）。
 - `cursor/plugins` 的 `pstack`：六支技能原文照搬。
-- `mattpocock/skills`：`improve-codebase-architecture` 原文照搬；`grilling`、`domain-modeling`、`ADR-FORMAT.md`、`GLOSSARY-FORMAT.md`（`grill-with-docs/references/` 那份繁中翻譯）若有改動，會停下來等人工重譯，不會自動蓋掉。
+- `mattpocock/skills`：`improve-codebase-architecture` 與 `grilling`、`domain-modeling`、`ADR-FORMAT.md`、`GLOSSARY-FORMAT.md`（放進 `grill-with-docs/references/`）都是英文原文照搬，不翻譯。
 - 轉換後若出現漏翻的簡體用語（對照表沒收的字）或測試沒過，會自動還原、不推。
-- 排程：macOS launchd 每 6 小時跑一次（plist 在 `~/Library/LaunchAgents/ai.pauuul.kele-ai-tw-sync.plist`；工作副本在 `~/.local/share/kele-ai-skills-tw`）。magpie 的 `autoUpdateSkills` 會把這裡推上去的更新再抓進技能庫。
 
 ## 授權與出處
 

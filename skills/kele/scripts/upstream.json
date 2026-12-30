@@ -43,5 +43,9 @@
         "pstack/skills/tdd": "skills/tdd"
       }
     }
-  ]
+  ],
+  "self": {
+    "url": "https://github.com/prajna-galatea/kele-ai-skills-tw.git",
+    "cache": "~/.cache/kele-ai-tw/repo"
+  }
 }

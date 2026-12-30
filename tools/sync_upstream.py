@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "upstream.json"
+CONFIG = ROOT / "skills" / "kele" / "scripts" / "upstream.json"
 STATE_DIR = Path.home() / ".local" / "state" / "kele-ai-tw-sync"
 
 PAIRS = [

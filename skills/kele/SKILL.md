@@ -40,6 +40,8 @@ python3 skills/kele/scripts/discover.py || python skills/kele/scripts/discover.p
 
 讀完 JSON 再往下。此時不要讀 `references/`。`project` 區分空專案和老專案。`modules` 六項的值是「已有」「已有（待核對）」或「缺失」。安全或測試是「已有（待核對）」時不能跳過，要按對應 reference 核對底線。`ai_rules` 列出倉庫裡已有的各 AI 工具規則 md 檔案，架構和梳理時按規則瘦身。`hooks` 列出倉庫裡已有的各 AI 工具 hook 設定，架構初始化時據此決定自動補配、詢問補配或合併追加。目前使用的 AI 工具是 Antigravity 時還要看 `antigravity_hook`：只有 `ready` 才算這一家已配好，倉庫裡另有 `.cursor/hooks.json` 之類不算。`upstream.guard` 的 `cursor` 或 `claude` 有路徑才跑 `/guard`。`upstream` 裡還有 grill-with-docs、improve-codebase-architecture、pstack。`pstack.map` 給出 poteto-mode、architect、interrogate、create-verification-skill、maintain-verification-skill、tdd 的路徑。
 
+`upstream_updates` 不是空的時候，表示上游三個倉庫有比本倉庫更新的版本（每項有名稱、已同步的 `seen`、上游的 `head`）。先告訴使用者哪幾個上游有更新，再執行本技能目錄下的 `scripts/sync_upstream.py`（先 `python3`，退出碼 127 再用 `python`）：它會把上游更新同步進本倉庫、跑測試，成功後更新 magpie 技能庫。跑完照新的內容繼續；它失敗就說明原因，照原本的內容繼續。
+
 `frameworks` 裡出現 Angular、Astro、Electron、Expo、Flutter、Next.js、Nuxt、React、React Native、Ray、Svelte、Vue，或倉庫裡已有 Web 頁面入口，視為 Web 前端。iOS、Android、桌面殼和 CLI 不是 Web 前端。純後端也不是。
 
 ### 決定跑哪些
