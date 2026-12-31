@@ -71,6 +71,9 @@ KELE_STEP6_NEW = KELE_STEP6_OLD + "\n- 演化搜尋（選配，僅使用者點�
 KELE_FILES_OLD = "kele 只新建或維護 `docs/specs/`、`docs/out-of-scope/`、`docs/adr/`、`docs/deployment-guide.md`，以及根目錄的 `AGENTS.md` 和 `CLAUDE.md`；"
 KELE_FILES_NEW = "kele 只新建或維護 `docs/specs/`、`docs/out-of-scope/`、`docs/adr/`、`docs/deployment-guide.md`、`docs/autoresearch.md`（僅於確認注入演化搜尋時；啟用 Alma Autopilot 時可按需附帶 `program.md`），以及根目錄的 `AGENTS.md` 和 `CLAUDE.md`；"
 
+KELE_COMMIT_OLD = "做完就停。不改清單以外的程式碼。例外入口直接改的，改完也停。"
+KELE_COMMIT_NEW = KELE_COMMIT_OLD + "\n\n合規自動提交 Git：只要本輪在已有 Git 倉庫的專案內產生了任何有效改動（含程式碼、文件或設定），且全數合規——驗證與測試通過、無未過門禁、未夾帶 `.env`、金鑰、憑據、盲測資料或無關檔案——收尾前直接只暫存本輪改動檔案並執行 `git commit`，不必再詢問使用者；不自動執行 `git init`，也不在未經確認時直接 `git push` 或強推遠端。任一合規條件未達標時禁止提交，停下說明原因。"
+
 PROG_OLD = "- `docs/deployment-guide.md`"
 PROG_NEW = "- `docs/deployment-guide.md`\n- `docs/autoresearch.md`（僅在專案已注入演化搜尋工作流時）"
 
@@ -87,6 +90,7 @@ FILE_PATCHES = {
         (KELE_NOLIST_OLD, KELE_NOLIST_NEW),
         (KELE_STEP6_OLD, KELE_STEP6_NEW),
         (KELE_FILES_OLD, KELE_FILES_NEW),
+        (KELE_COMMIT_OLD, KELE_COMMIT_NEW),
     ],
     "skills/kele/references/progressive.md": [(PROG_OLD, PROG_NEW)],
     "skills/dune-init/scripts/check_comments.py": [(MESSAGE_OLD, MESSAGE_NEW)],

@@ -119,4 +119,5 @@ test('kele 內建可選注入的演化搜尋（autoresearch）且不綁定 Lead 
   assert.match(ref, /Keep-or-Revert/);
   assert.match(ref, /git worktree/);
   assert.ok(syncTool.includes('skills/kele/references/autoresearch.md'), 'sync_upstream.py 未保護 autoresearch.md');
+  assert.ok(skill.includes('合規自動提交 Git'), 'SKILL.md 缺少合規自動提交 Git 規則');
 });
