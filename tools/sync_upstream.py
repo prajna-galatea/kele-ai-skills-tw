@@ -50,19 +50,59 @@ python3 skills/kele/scripts/sync_upstream.py install || python skills/kele/scrip
 KELE_NEW = """上游技能（grill-with-docs、improve-codebase-architecture 與 pstack 的六支）已隨本倉庫一起安裝，不需要另外下載。`upstream` 裡若有缺的路徑，先告訴使用者哪幾支沒裝到，然後立刻用本機文件繼續，不要自己下載。
 """
 
+KELE_DESC_OLD = "點名設定或升級 Hooks 防護欄同樣只獨立執行 hooks-init.md。其他時候先健檢，再按確認過的短清單推進。平時不自動出現。"
+KELE_DESC_NEW = "點名設定或升級 Hooks 防護欄同樣只獨立執行 hooks-init.md。點名導入或注入演化搜尋（autoresearch）工作流同樣只獨立執行 autoresearch.md，當前對話即 Lead、不限代理人。其他時候先健檢，再按確認過的短清單推進。平時不自動出現。"
+
+KELE_BYPASS_OLD = "使用者明確要求設定、初始化或升級 Hooks 防護欄（例如 `/kele 設定 hooks`、`/kele 升級 hooks 防護欄`）：與上面的 `references/plan.md`、`references/spec-audit.md` 同一優先順序。一旦命中，只獨立執行 `references/hooks-init.md`，不健檢，不出步驟清單，嚴禁拉起需求、架構、安全、測試、運維、索引這 6 步全流程，做完紅藍演練就停。"
+KELE_BYPASS_NEW = KELE_BYPASS_OLD + "\n\n使用者明確要求導入、注入或啟動演化搜尋（autoresearch）工作流（例如 `/kele 導入演化搜尋`、`/kele 注入 autoresearch`）：與上面的 `references/plan.md`、`references/spec-audit.md`、`references/hooks-init.md` 同一優先順序。一旦命中，只獨立執行 `references/autoresearch.md`，不健檢，不出步驟清單，嚴禁拉起需求、架構、安全、測試、運維、索引這 6 步全流程。在哪一個 AI 工具裡導入就在哪裡當 Lead，不綁定特定廠商。"
+
+KELE_DISCOVER_OLD = "`pstack.map` 給出 poteto-mode、architect、interrogate、create-verification-skill、maintain-verification-skill、tdd 的路徑。"
+KELE_DISCOVER_NEW = KELE_DISCOVER_OLD + "`autoresearch` 顯示專案是否已有演化搜尋契約（`docs/autoresearch.md` 或 `program.md`）以及本機是否可用 `alma` CLI。"
+
+KELE_STEP_SKIP_OLD = "命中 `references/hooks-init.md` 獨立例外入口時，同樣不啟動這 6 步。"
+KELE_STEP_SKIP_NEW = "命中 `references/hooks-init.md` 或 `references/autoresearch.md` 獨立例外入口時，同樣不啟動這 6 步。\n\n可選打法（預設不強迫一般專案）：演化搜尋（autoresearch）。當健檢發現已有 `docs/autoresearch.md`，或使用者有策略、演算法、評測、效能最佳化等迭代搜索需求時，出步驟清單可加列「演化搜尋（選配）」讓使用者確認是否一併注入；一般 CRUD 專案或使用者未提及時不自動加入。"
+
+KELE_NOLIST_OLD = "只生成沙盒提示詞，或單獨設定/升級 Hooks 防護欄的，也不再出這張清單。"
+KELE_NOLIST_NEW = "只生成沙盒提示詞、單獨設定/升級 Hooks 防護欄，或單獨導入演化搜尋（autoresearch）的，也不再出這張清單。"
+
+KELE_STEP6_OLD = "6. 索引：讀 `references/progressive.md`。`AGENTS.md` 和 `CLAUDE.md` 只留程式碼看不出來的隱性資訊和倉庫裡真實存在的檔案路徑，刪掉技術棧介紹、目錄結構說明和情緒化警告。沒有這個檔案就不寫這一行。不寫產品介紹。"
+KELE_STEP6_NEW = KELE_STEP6_OLD + "\n- 演化搜尋（選配，僅使用者點名或於步驟清單確認加掛時讀）：讀 `references/autoresearch.md`。當前對話即 Lead，依環境自動適配 Alma 多模型看板或原生 `git worktree`，不綁定單一 AI 工具。"
+
+KELE_FILES_OLD = "kele 只新建或維護 `docs/specs/`、`docs/out-of-scope/`、`docs/adr/`、`docs/deployment-guide.md`，以及根目錄的 `AGENTS.md` 和 `CLAUDE.md`；"
+KELE_FILES_NEW = "kele 只新建或維護 `docs/specs/`、`docs/out-of-scope/`、`docs/adr/`、`docs/deployment-guide.md`、`docs/autoresearch.md`（僅於確認注入演化搜尋時；啟用 Alma Autopilot 時可按需附帶 `program.md`），以及根目錄的 `AGENTS.md` 和 `CLAUDE.md`；"
+
+PROG_OLD = "- `docs/deployment-guide.md`"
+PROG_NEW = "- `docs/deployment-guide.md`\n- `docs/autoresearch.md`（僅在專案已注入演化搜尋工作流時）"
+
 MESSAGE_OLD = 'MESSAGE = "禁止用註解解釋臨時補丁或提醒下一個 Agent，請通過命名、型別或測試表達意圖並直接修復根因。"'
 MESSAGE_NEW = 'MESSAGE = "禁止用註解解釋臨時補丁或提醒下一個 Agent；請用命名、型別或測試表達意圖，直接修好根因。"'
 
 FILE_PATCHES = {
-    HERE: [(KELE_OLD, KELE_NEW)],
+    HERE: [
+        (KELE_OLD, KELE_NEW),
+        (KELE_DESC_OLD, KELE_DESC_NEW),
+        (KELE_BYPASS_OLD, KELE_BYPASS_NEW),
+        (KELE_DISCOVER_OLD, KELE_DISCOVER_NEW),
+        (KELE_STEP_SKIP_OLD, KELE_STEP_SKIP_NEW),
+        (KELE_NOLIST_OLD, KELE_NOLIST_NEW),
+        (KELE_STEP6_OLD, KELE_STEP6_NEW),
+        (KELE_FILES_OLD, KELE_FILES_NEW),
+    ],
+    "skills/kele/references/progressive.md": [(PROG_OLD, PROG_NEW)],
     "skills/dune-init/scripts/check_comments.py": [(MESSAGE_OLD, MESSAGE_NEW)],
 }
+
+PRESERVE_FILES = [
+    "skills/kele/references/autoresearch.md",
+    "skills/kele/scripts/sync_upstream.py",
+    "skills/kele/scripts/upstream.json",
+]
 
 DROP_FILES = ["skills/kele/scripts/sync_upstream.py"]
 
 FORBIDDEN = [
     "配置", "註釋", "體檢", "落盤", "旁路", "鉤子", "指令碼", "用戶", "計劃", "實現",
-    "構建", "會話", "宿主", "其它", "sync_upstream.py", "原來的的",
+    "構建", "會話", "宿主", "其它", "sync_upstream.py install", "原來的的",
 ]
 
 
@@ -153,6 +193,22 @@ def run_tests() -> tuple[bool, str]:
     return ok, out
 
 
+def stash_preserved() -> dict[str, bytes]:
+    saved: dict[str, bytes] = {}
+    for rel in PRESERVE_FILES:
+        path = ROOT / rel
+        if path.is_file():
+            saved[rel] = path.read_bytes()
+    return saved
+
+
+def restore_preserved(saved: dict[str, bytes]) -> None:
+    for rel, raw in saved.items():
+        path = ROOT / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="把上游三個倉庫的更新同步進來（含正體中文轉換）。")
     parser.add_argument("--check", action="store_true", help="只檢查上游有沒有更新，不必動檔案")
@@ -160,6 +216,7 @@ def main() -> int:
     args = parser.parse_args()
 
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    preserved = stash_preserved()
     statuses: list[str] = []
     changed = False
     blocked: list[str] = []
@@ -213,6 +270,7 @@ def main() -> int:
         p = ROOT / rel
         if p.exists():
             p.unlink()
+    restore_preserved(preserved)
     apply_file_patches()
 
     hits = check_forbidden()

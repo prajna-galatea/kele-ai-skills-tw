@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -230,6 +231,8 @@ def scan(root: Path, home: Path | None = None, env: dict | None = None) -> dict:
         "testing_weak": False,
         "deploy": False,
         "root_index": False,
+        "autoresearch": False,
+        "autoresearch_files": set(),
         "ai_rules": set(),
         "hooks": set(),
         "files": 0,
@@ -268,6 +271,11 @@ def scan(root: Path, home: Path | None = None, env: dict | None = None) -> dict:
         "ai_rules": sorted(state["ai_rules"]),
         "hooks": sorted(state["hooks"]),
         "antigravity_hook": antigravity_hook_status(root),
+        "autoresearch": {
+            "status": flag(state["autoresearch"]),
+            "files": sorted(state["autoresearch_files"]),
+            "alma_cli": has_alma_cli(home, env),
+        },
         "upstream": find_upstream(home, env),
     }
 
@@ -348,6 +356,9 @@ def note_file(state: dict, path: Path, rel: str, name: str) -> None:
         state["testing_strong"] = True
     if is_deploy(rel, lower):
         state["deploy"] = True
+    if is_autoresearch(path, rel):
+        state["autoresearch"] = True
+        state["autoresearch_files"].add(rel)
     if "/" not in rel and lower in {"agents.md", "claude.md"}:
         state["root_index"] = True
     if is_ai_rule(rel, lower):
@@ -515,6 +526,24 @@ def is_deploy(rel: str, _name: str) -> bool:
     if not doc.endswith(".md"):
         return False
     return doc == "deployment-guide.md" or doc.startswith("deploy")
+
+
+def is_autoresearch(path: Path, rel: str) -> bool:
+    if rel.lower() not in {"docs/autoresearch.md", "program.md"}:
+        return False
+    return bool(read_head(path, 200_000).strip())
+
+
+def has_alma_cli(home: Path | None = None, env: dict | None = None) -> bool:
+    base = Path(home) if home is not None else Path.home()
+    environment = env if env is not None else os.environ
+    path_var = environment.get("PATH", "") if isinstance(environment, dict) else ""
+    if path_var and shutil.which("alma", path=path_var):
+        return True
+    for candidate in (base / ".local" / "bin" / "alma", base / ".local" / "bin" / "alma.exe"):
+        if candidate.is_file():
+            return True
+    return False
 
 
 def is_ai_rule(rel: str, name: str) -> bool:

@@ -11,6 +11,7 @@
 - `docs/adr/` 裡的決策檔案
 - 驗證命令所在的檔案
 - `docs/deployment-guide.md`
+- `docs/autoresearch.md`（僅在專案已注入演化搜尋工作流時）
 
 路徑寫到檔案，不寫到空目錄，不寫「尚未建立」。不復制 `references/` 的正文，也不復制同級 `dune-init` 的技能正文。
 

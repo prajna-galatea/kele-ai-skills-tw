@@ -62,13 +62,16 @@ npx skills add prajna-galatea/kele-ai-skills-tw -g -y -a cursor claude-code anti
 
 `/kele 設定 hooks` 或 `/kele 升級 hooks 防護欄`：只設定或升級目前這個 AI 工具的 hooks，做完紅藍演練就停。
 
+`/kele 導入演化搜尋` 或 `/kele 注入 autoresearch`：把「安全題本 → 獨立 worktree 並行正交突變 → 獨立盲審 → 確定性裁判 Keep-or-Revert → 錯題本回饋 → 收斂停手」的演化搜尋工作流注入專案（寫入 `docs/autoresearch.md` 與根索引）。**在哪一個 AI 工具裡導入就在哪裡當 Lead**，不綁定特定廠商；有 `alma` CLI 時優先接 Alma 異質多模型看板，沒有時自動降級原生子代理或 `git worktree`。一般 `/kele` 健檢出步驟清單時也可選加掛，不強迫一般 CRUD 專案使用。
+
 `/grill-with-docs <主題>`：把一個計畫或設計問到清楚（最多兩輪、十題），順手把說定的詞彙寫進 `GLOSSARY.md`、把難反悔的決策寫成 ADR。細節見 `skills/grill-with-docs/SKILL.md`。
 
-## 與原版的三個差別
+## 與原版的差別
 
 1. **正體中文、台灣用語**：`kele` 和 `dune-init` 全部從簡體轉成正體，並把作者用詞改成台灣講法（見 `改動說明.md` 的對照表）。
 2. **`grill-with-docs` 改寫成能自己跑完**：原版正文只有一行「去呼叫 `grilling` 和 `domain-modeling`」，而這兩支上游技能是自動觸發的、預設沒裝，所以原版裝下來是空殼。本倉庫把兩支的正文搬進 `skills/grill-with-docs/references/`（不給它們獨立技能入口，於是仍然只在你點名時才讀），並加上「最多 2 輪、合計 10 題」的上限，避免追問停不下來。
 3. **不再從 GitHub 拉上游技能**：8 支上游技能直接放在本倉庫的 `skills/` 裡，安裝一次到齊，不需要 `sync_upstream.py`。
+4. **可選注入的演化搜尋（autoresearch）工作流**：新增 `skills/kele/references/autoresearch.md`，支援獨立例外入口（`/kele 導入演化搜尋`／`/kele 注入 autoresearch`）與健檢選配加掛；Lead 可抽換為任何代理人程式，支援 Alma 異質多模型看板與原生 `git worktree` 雙路線適配。
 
 
 ## 上游追蹤

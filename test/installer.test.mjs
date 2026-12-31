@@ -97,3 +97,26 @@ test('grill-with-docs 自帶材料，不再呼叫其他技能，並有兩輪十�
   assert.match(skill, /最多 2 輪/);
   assert.match(skill, /10 個核心問題/);
 });
+
+test('kele 內建可選注入的演化搜尋（autoresearch）且不綁定 Lead 代理人', () => {
+  const dir = join(root, 'skills', 'kele');
+  const skill = readFileSync(join(dir, 'SKILL.md'), 'utf8');
+  const refPath = join(dir, 'references', 'autoresearch.md');
+  const prog = readFileSync(join(dir, 'references', 'progressive.md'), 'utf8');
+  const syncTool = readFileSync(join(root, 'tools', 'sync_upstream.py'), 'utf8');
+
+  assert.ok(existsSync(refPath), '缺 skills/kele/references/autoresearch.md');
+  const ref = readFileSync(refPath, 'utf8');
+
+  assert.ok(skill.includes('references/autoresearch.md'), 'SKILL.md 沒引用 references/autoresearch.md');
+  assert.ok(skill.includes('docs/autoresearch.md'), 'SKILL.md 沒納入 docs/autoresearch.md');
+  assert.ok(skill.includes('在哪一個 AI 工具裡導入就在哪裡當 Lead'), 'SKILL.md 缺少 Lead 無綁定原則');
+  assert.ok(prog.includes('docs/autoresearch.md'), 'progressive.md 缺少 docs/autoresearch.md 索引項');
+
+  assert.match(ref, /目前對話就是 Lead/);
+  assert.match(ref, /路線 A：Alma/);
+  assert.match(ref, /路線 B：原生通用排程/);
+  assert.match(ref, /Keep-or-Revert/);
+  assert.match(ref, /git worktree/);
+  assert.ok(syncTool.includes('skills/kele/references/autoresearch.md'), 'sync_upstream.py 未保護 autoresearch.md');
+});

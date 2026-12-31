@@ -199,6 +199,33 @@ class DiscoverTest(unittest.TestCase):
             agents.write_text(json.dumps(payload), encoding="utf-8")
             self.assertEqual(discover.scan(root)["antigravity_hook"], "ready")
 
+    def test_detects_autoresearch_contract_and_alma_cli(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "proj"
+            root.mkdir()
+            home = Path(tmp) / "home"
+            home.mkdir()
+            (root / "docs").mkdir()
+            (root / "docs" / "autoresearch.md").write_text("   \n", encoding="utf-8")
+            payload = discover.scan(root, home, {})
+            self.assertEqual(payload["autoresearch"]["status"], "缺失")
+            self.assertEqual(payload["autoresearch"]["files"], [])
+            self.assertFalse(payload["autoresearch"]["alma_cli"])
+
+            (root / "docs" / "autoresearch.md").write_text("# Autoresearch\n", encoding="utf-8")
+            (root / "program.md").write_text("# Program\n", encoding="utf-8")
+            alma_bin = home / ".local" / "bin" / "alma"
+            alma_bin.parent.mkdir(parents=True)
+            alma_bin.write_text("#!/bin/sh\n", encoding="utf-8")
+
+            payload = discover.scan(root, home, {})
+            self.assertEqual(payload["autoresearch"]["status"], "已有")
+            self.assertEqual(
+                payload["autoresearch"]["files"],
+                ["docs/autoresearch.md", "program.md"],
+            )
+            self.assertTrue(payload["autoresearch"]["alma_cli"])
+
 
 if __name__ == "__main__":
     unittest.main()
